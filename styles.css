@@ -1,0 +1,1300 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 梵高风格主题色彩 */
+:root {
+    --van-gogh-yellow: #E6D700;
+    --van-gogh-blue: #4A90E2;
+    --van-gogh-pink: #D4A5A5;
+    --van-gogh-orange: #D4A574;
+    --van-gogh-purple: #8B7D9B;
+    --van-gogh-green: #7BA05B;
+    --van-gogh-red: #B85450;
+    --van-gogh-black: #2C2C2C;
+    --van-gogh-white: #F8F8F8;
+    --van-gogh-gray: #E8E8E8;
+    --van-gogh-cream: #F5F3E7;
+}
+
+body {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    background: var(--van-gogh-cream);
+    background-image: 
+        radial-gradient(circle at 20% 80%, var(--van-gogh-blue) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--van-gogh-pink) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--van-gogh-orange) 0%, transparent 50%);
+    min-height: 100vh;
+    color: var(--van-gogh-black);
+    line-height: 1.6;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+#app {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--van-gogh-white);
+    min-height: 100vh;
+    box-shadow: 8px 8px 0 var(--van-gogh-black);
+    border: 4px solid var(--van-gogh-black);
+    position: relative;
+}
+
+/* 梵高风格装饰图案 */
+#app::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 40px;
+    height: 40px;
+    background: var(--van-gogh-pink);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+#app::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: -15px;
+    width: 30px;
+    height: 30px;
+    background: var(--van-gogh-blue);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+/* 顶部导航 - 梵高风格 */
+.header {
+    background: var(--van-gogh-blue);
+    color: var(--van-gogh-black);
+    padding: 1.2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 0 var(--van-gogh-black);
+    border-bottom: 4px solid var(--van-gogh-black);
+    position: relative;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--van-gogh-pink) 0px,
+        var(--van-gogh-pink) 8px,
+        var(--van-gogh-orange) 8px,
+        var(--van-gogh-orange) 16px
+    );
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.app-title {
+    font-size: 1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-shadow: 2px 2px 0 var(--van-gogh-white);
+    letter-spacing: 1px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    background: var(--van-gogh-pink);
+    border: 3px solid var(--van-gogh-black);
+    color: var(--van-gogh-black);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    font-size: 1rem;
+    box-shadow: 3px 3px 0 var(--van-gogh-black);
+    image-rendering: pixelated;
+}
+
+.btn-icon:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--van-gogh-black);
+}
+
+.btn-icon:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--van-gogh-black);
+}
+
+/* 主内容区域 */
+.main-content {
+    padding: 1rem;
+    padding-bottom: 2rem;
+}
+
+/* 概览卡片 - 像素风格 */
+.overview-section {
+    margin-bottom: 1.5rem;
+}
+
+.overview-card {
+    background: var(--van-gogh-white);
+    border: 4px solid var(--van-gogh-black);
+    padding: 1.8rem;
+    box-shadow: 6px 6px 0 var(--van-gogh-black);
+    position: relative;
+    image-rendering: pixelated;
+}
+
+.overview-card::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 20px;
+    height: 20px;
+    background: var(--van-gogh-orange);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+.overview-card::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    right: -6px;
+    width: 16px;
+    height: 16px;
+    background: var(--van-gogh-green);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+.overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.overview-header h2 {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--van-gogh-black);
+    text-shadow: 1px 1px 0 var(--van-gogh-blue);
+    letter-spacing: 0.5px;
+}
+
+.date-display {
+    font-size: 0.7rem;
+    color: var(--van-gogh-black);
+    background: var(--van-gogh-yellow);
+    padding: 0.6rem 1rem;
+    border: 2px solid var(--van-gogh-black);
+    box-shadow: 2px 2px 0 var(--van-gogh-black);
+    font-family: 'Press Start 2P', monospace;
+}
+
+.amount-display {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+}
+
+.currency {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--van-gogh-pink);
+    margin-right: 0.2rem;
+    text-shadow: 2px 2px 0 var(--van-gogh-white);
+    font-family: 'Press Start 2P', monospace;
+}
+
+.amount {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--van-gogh-black);
+    text-shadow: 2px 2px 0 var(--van-gogh-blue);
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 1px;
+}
+
+.overview-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: var(--van-gogh-gray);
+    border: 3px solid var(--van-gogh-black);
+    box-shadow: 3px 3px 0 var(--van-gogh-black);
+    position: relative;
+}
+
+.stat-item:nth-child(1) {
+    background: var(--van-gogh-blue);
+}
+
+.stat-item:nth-child(2) {
+    background: var(--van-gogh-pink);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--van-gogh-black);
+    margin-bottom: 0.5rem;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+}
+
+.stat-value {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--van-gogh-black);
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--van-gogh-white);
+}
+
+/* 快速操作 */
+.quick-actions {
+    margin-bottom: 2rem;
+}
+
+.quick-record-btn {
+    width: 100%;
+    background: var(--van-gogh-orange);
+    color: var(--van-gogh-black);
+    border: 4px solid var(--van-gogh-black);
+    padding: 1.2rem 2rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 6px 6px 0 var(--van-gogh-black);
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--van-gogh-white);
+    image-rendering: pixelated;
+}
+
+.quick-record-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0 var(--van-gogh-black);
+}
+
+.quick-record-btn:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--van-gogh-black);
+}
+
+/* 时间线区域 */
+.timeline-section {
+    margin-bottom: 2rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.section-header h3 {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--van-gogh-black);
+    text-shadow: 1px 1px 0 var(--van-gogh-pink);
+    letter-spacing: 0.5px;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.filter-select {
+    background: var(--van-gogh-white);
+    border: 3px solid var(--van-gogh-black);
+    padding: 0.7rem 1.2rem;
+    font-size: 0.7rem;
+    color: var(--van-gogh-black);
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--van-gogh-black);
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+/* 记录卡片 - 像素风格 */
+.record-card {
+    background: var(--van-gogh-white);
+    border: 4px solid var(--van-gogh-black);
+    padding: 1.2rem;
+    box-shadow: 4px 4px 0 var(--van-gogh-black);
+    transition: all 0.1s ease;
+    cursor: pointer;
+    position: relative;
+    image-rendering: pixelated;
+}
+
+.record-card:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--van-gogh-black);
+}
+
+.record-card:nth-child(odd) {
+    background: var(--van-gogh-blue);
+}
+
+.record-card:nth-child(even) {
+    background: var(--van-gogh-pink);
+}
+
+.record-card:nth-child(3n) {
+    background: var(--van-gogh-green);
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.record-amount {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--van-gogh-black);
+    text-shadow: 1px 1px 0 var(--van-gogh-white);
+    font-family: 'Press Start 2P', monospace;
+}
+
+.record-time {
+    font-size: 0.6rem;
+    color: var(--van-gogh-black);
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--van-gogh-white);
+}
+
+.record-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--van-gogh-yellow);
+    color: var(--van-gogh-black);
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--van-gogh-black);
+    box-shadow: 2px 2px 0 var(--van-gogh-black);
+    font-size: 0.6rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+}
+
+.record-note {
+    color: var(--van-gogh-black);
+    font-size: 0.7rem;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--van-gogh-white);
+}
+
+.record-mood {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.6rem;
+    color: var(--van-gogh-black);
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--van-gogh-white);
+}
+
+.record-photo {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border: 3px solid var(--van-gogh-black);
+    box-shadow: 3px 3px 0 var(--van-gogh-black);
+    margin-top: 0.5rem;
+    image-rendering: pixelated;
+}
+
+/* 弹窗样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--van-gogh-white);
+    border: 4px solid var(--van-gogh-black);
+    width: 90%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 8px 8px 0 var(--van-gogh-black);
+    animation: modalSlideIn 0.3s ease;
+    image-rendering: pixelated;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-header h3 {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--van-gogh-black);
+    text-shadow: 1px 1px 0 var(--van-gogh-blue);
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 0.5px;
+}
+
+.close-btn {
+    background: var(--van-gogh-red);
+    border: 3px solid var(--van-gogh-black);
+    color: var(--van-gogh-white);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.6rem;
+    box-shadow: 3px 3px 0 var(--van-gogh-black);
+    transition: all 0.1s ease;
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+}
+
+.close-btn:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--van-gogh-black);
+}
+
+.close-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--van-gogh-black);
+}
+
+/* 表单样式 */
+.record-form {
+    padding: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: var(--van-gogh-black);
+    margin-bottom: 0.5rem;
+    font-size: 0.7rem;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--van-gogh-white);
+}
+
+.amount-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.currency-symbol {
+    position: absolute;
+    left: 1rem;
+    color: var(--van-gogh-pink);
+    font-weight: bold;
+    font-size: 1.2rem;
+    z-index: 1;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--van-gogh-white);
+}
+
+.amount-input input {
+    width: 100%;
+    padding: 1.2rem 1rem 1.2rem 2.8rem;
+    border: 4px solid var(--van-gogh-black);
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--van-gogh-black);
+    transition: all 0.1s ease;
+    background: var(--van-gogh-white);
+    box-shadow: 4px 4px 0 var(--van-gogh-black);
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+}
+
+.amount-input input:focus {
+    outline: none;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--van-gogh-black);
+}
+
+.category-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+}
+
+.category-btn {
+    background: var(--van-gogh-gray);
+    border: 3px solid var(--van-gogh-black);
+    padding: 1.2rem 0.8rem;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6rem;
+    color: var(--van-gogh-black);
+    box-shadow: 3px 3px 0 var(--van-gogh-black);
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    image-rendering: pixelated;
+}
+
+.category-btn:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--van-gogh-black);
+}
+
+.category-btn.selected {
+    background: var(--van-gogh-orange);
+    border-color: var(--van-gogh-black);
+    color: var(--van-gogh-black);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--van-gogh-black);
+}
+
+.category-btn i {
+    font-size: 1.2rem;
+}
+
+.mood-selector {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.mood-btn {
+    flex: 1;
+    background: var(--memphis-gray);
+    border: 3px solid var(--memphis-black);
+    padding: 0.8rem;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.4rem;
+    color: var(--memphis-black);
+    box-shadow: 3px 3px 0 var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    image-rendering: pixelated;
+}
+
+.mood-btn:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--memphis-black);
+}
+
+.mood-btn.selected {
+    background: var(--memphis-green);
+    border-color: var(--memphis-black);
+    color: var(--memphis-black);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--memphis-black);
+}
+
+.mood-btn i {
+    font-size: 1.1rem;
+}
+
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 4px solid var(--memphis-black);
+    font-size: 0.5rem;
+    color: var(--memphis-black);
+    resize: vertical;
+    min-height: 80px;
+    transition: all 0.1s ease;
+    background: var(--memphis-white);
+    box-shadow: 4px 4px 0 var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+}
+
+textarea:focus {
+    outline: none;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--memphis-black);
+}
+
+.photo-upload {
+    position: relative;
+}
+
+.photo-btn {
+    width: 100%;
+    background: var(--memphis-gray);
+    border: 4px dashed var(--memphis-black);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--memphis-black);
+    box-shadow: 4px 4px 0 var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    font-size: 0.4rem;
+    image-rendering: pixelated;
+}
+
+.photo-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--memphis-black);
+    background: var(--memphis-cyan);
+}
+
+.photo-preview {
+    position: relative;
+    margin-top: 1rem;
+}
+
+.photo-preview img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border: 3px solid var(--memphis-black);
+    box-shadow: 3px 3px 0 var(--memphis-black);
+    image-rendering: pixelated;
+}
+
+.remove-photo {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: var(--memphis-red);
+    color: var(--memphis-white);
+    border: 3px solid var(--memphis-black);
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 0 var(--memphis-black);
+    font-size: 0.6rem;
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--memphis-purple);
+    color: var(--memphis-white);
+    border: 4px solid var(--memphis-black);
+    padding: 1rem 2rem;
+    font-size: 0.6rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    box-shadow: 6px 6px 0 var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-black);
+    image-rendering: pixelated;
+}
+
+.submit-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0 var(--memphis-black);
+}
+
+.submit-btn:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--memphis-black);
+}
+
+/* 图表弹窗 */
+.chart-modal .modal-content {
+    max-width: 500px;
+}
+
+.chart-content {
+    padding: 1.5rem;
+}
+
+.chart-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+    flex: 1;
+    background: var(--memphis-gray);
+    border: 3px solid var(--memphis-black);
+    padding: 0.8rem;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    font-size: 0.4rem;
+    color: var(--memphis-black);
+    box-shadow: 3px 3px 0 var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    image-rendering: pixelated;
+}
+
+.tab-btn.active {
+    background: var(--memphis-orange);
+    border-color: var(--memphis-black);
+    color: var(--memphis-black);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--memphis-black);
+}
+
+.chart-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+/* 吐槽弹窗样式 */
+.complaint-modal {
+    max-width: 350px;
+    background: var(--memphis-yellow);
+    border: 6px solid var(--memphis-black);
+    box-shadow: 8px 8px 0 var(--memphis-black);
+    position: relative;
+    animation: complaintBounce 0.5s ease;
+}
+
+.complaint-modal::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 20px;
+    height: 20px;
+    background: var(--memphis-pink);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+.complaint-modal::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    width: 16px;
+    height: 16px;
+    background: var(--memphis-cyan);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+.complaint-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 3px solid var(--memphis-black);
+    background: var(--memphis-orange);
+}
+
+.complaint-icon {
+    font-size: 2rem;
+    animation: complaintWiggle 1s ease-in-out infinite;
+}
+
+.complaint-header h3 {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--memphis-black);
+    text-shadow: 2px 2px 0 var(--memphis-white);
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 1px;
+}
+
+.complaint-content {
+    padding: 1.5rem;
+}
+
+.complaint-message {
+    background: var(--memphis-white);
+    border: 3px solid var(--memphis-black);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.6rem;
+    line-height: 1.6;
+    color: var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    box-shadow: 4px 4px 0 var(--memphis-black);
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.complaint-message::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 15px;
+    height: 15px;
+    background: var(--memphis-green);
+    transform: rotate(45deg);
+    z-index: -1;
+}
+
+.complaint-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.complaint-btn {
+    padding: 0.8rem 1.5rem;
+    border: 3px solid var(--memphis-black);
+    font-size: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+    image-rendering: pixelated;
+}
+
+.again-btn {
+    background: var(--memphis-cyan);
+    color: var(--memphis-black);
+    box-shadow: 4px 4px 0 var(--memphis-black);
+}
+
+.again-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--memphis-black);
+}
+
+.close-btn {
+    background: var(--memphis-red);
+    color: var(--memphis-white);
+    box-shadow: 4px 4px 0 var(--memphis-black);
+}
+
+.close-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--memphis-black);
+}
+
+/* 吐槽弹窗动画 */
+@keyframes complaintBounce {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-10deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes complaintWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+@keyframes complaintTypewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+.complaint-message.typing {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: complaintTypewriter 2s steps(40, end);
+}
+
+/* Toast 提示 */
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--memphis-green);
+    color: var(--memphis-black);
+    padding: 1rem 2rem;
+    border: 4px solid var(--memphis-black);
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: bold;
+    box-shadow: 6px 6px 0 var(--memphis-black);
+    z-index: 2000;
+    animation: toastSlideIn 0.3s ease;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.5rem;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+    image-rendering: pixelated;
+}
+
+.toast.show {
+    display: flex;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .main-content {
+        padding: 0.8rem;
+    }
+    
+    .overview-card {
+        padding: 1rem;
+    }
+    
+    .amount {
+        font-size: 2rem;
+    }
+    
+    .category-selector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 1rem;
+    }
+}
+
+/* 空状态 - 像素风格 */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--memphis-black);
+    background: var(--memphis-yellow);
+    border: 4px solid var(--memphis-black);
+    box-shadow: 6px 6px 0 var(--memphis-black);
+    margin: 1rem 0;
+    image-rendering: pixelated;
+}
+
+.empty-state i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--memphis-pink);
+    text-shadow: 2px 2px 0 var(--memphis-white);
+}
+
+.empty-state h3 {
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+    color: var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+}
+
+.empty-state p {
+    font-size: 0.5rem;
+    line-height: 1.5;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+}
+
+/* 预算管理样式 */
+.budget-content {
+    padding: 1.5rem;
+}
+
+.budget-overview {
+    margin-bottom: 2rem;
+}
+
+.budget-item {
+    margin-bottom: 1.5rem;
+}
+
+.budget-item label {
+    display: block;
+    font-weight: bold;
+    color: var(--memphis-black);
+    margin-bottom: 0.5rem;
+    font-size: 0.5rem;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+}
+
+.budget-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.budget-input .currency-symbol {
+    position: absolute;
+    left: 1rem;
+    color: var(--memphis-pink);
+    font-weight: bold;
+    font-size: 1rem;
+    z-index: 1;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+}
+
+.budget-input input {
+    width: 100%;
+    padding: 1rem 1rem 1rem 2.5rem;
+    border: 4px solid var(--memphis-black);
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--memphis-black);
+    transition: all 0.1s ease;
+    background: var(--memphis-white);
+    box-shadow: 4px 4px 0 var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+}
+
+.budget-input input:focus {
+    outline: none;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--memphis-black);
+}
+
+.budget-progress {
+    margin-top: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: var(--memphis-gray);
+    border: 3px solid var(--memphis-black);
+    box-shadow: 3px 3px 0 var(--memphis-black);
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    image-rendering: pixelated;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--memphis-cyan);
+    transition: width 0.3s ease;
+    image-rendering: pixelated;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.5rem;
+    color: var(--memphis-black);
+    font-weight: bold;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+}
+
+.category-budgets h4 {
+    font-size: 0.6rem;
+    font-weight: bold;
+    color: var(--memphis-black);
+    margin-bottom: 1rem;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-pink);
+    letter-spacing: 0.5px;
+}
+
+.category-budget-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.category-budget-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem;
+    background: var(--memphis-white);
+    border: 3px solid var(--memphis-black);
+    box-shadow: 3px 3px 0 var(--memphis-black);
+    image-rendering: pixelated;
+}
+
+.category-budget-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.category-budget-info i {
+    color: var(--memphis-pink);
+    font-size: 1rem;
+}
+
+.category-budget-info span {
+    font-size: 0.5rem;
+    color: var(--memphis-black);
+    font-weight: bold;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+}
+
+.category-budget-input {
+    width: 100px;
+    padding: 0.4rem 0.6rem;
+    border: 3px solid var(--memphis-black);
+    font-size: 0.4rem;
+    text-align: right;
+    background: var(--memphis-white);
+    box-shadow: 2px 2px 0 var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    color: var(--memphis-black);
+    image-rendering: pixelated;
+}
+
+.save-budget-btn {
+    width: 100%;
+    background: var(--memphis-green);
+    color: var(--memphis-black);
+    border: 4px solid var(--memphis-black);
+    padding: 1rem 2rem;
+    font-size: 0.6rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    box-shadow: 6px 6px 0 var(--memphis-black);
+    font-family: 'Press Start 2P', monospace;
+    text-shadow: 1px 1px 0 var(--memphis-white);
+    image-rendering: pixelated;
+}
+
+.save-budget-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 4px 4px 0 var(--memphis-black);
+}
+
+.save-budget-btn:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--memphis-black);
+}
+
+/* 加载状态 - 像素风格 */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--memphis-gray);
+    border-top: 4px solid var(--memphis-pink);
+    border-right: 4px solid var(--memphis-cyan);
+    border-bottom: 4px solid var(--memphis-orange);
+    animation: spin 1s linear infinite;
+    image-rendering: pixelated;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

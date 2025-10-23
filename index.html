@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理想生活记账本</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-wallet"></i>
+                    理想生活记账本
+                </h1>
+                <div class="header-actions">
+                    <button class="btn-icon" id="addRecordBtn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="btn-icon" id="budgetBtn">
+                        <i class="fas fa-wallet"></i>
+                    </button>
+                    <button class="btn-icon" id="chartBtn">
+                        <i class="fas fa-chart-pie"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 今日概览卡片 -->
+            <section class="overview-section">
+                <div class="overview-card">
+                    <div class="overview-header">
+                        <h2>今日支出</h2>
+                        <span class="date-display" id="todayDate"></span>
+                    </div>
+                    <div class="amount-display">
+                        <span class="currency">¥</span>
+                        <span class="amount" id="todayAmount">0.00</span>
+                    </div>
+                    <div class="overview-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">本月支出</span>
+                            <span class="stat-value" id="monthAmount">¥0.00</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">剩余预算</span>
+                            <span class="stat-value" id="remainingBudget">¥0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 快速记账按钮 -->
+            <section class="quick-actions">
+                <button class="quick-record-btn" id="quickRecordBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>快速记账</span>
+                </button>
+            </section>
+
+            <!-- 时间线记录 -->
+            <section class="timeline-section">
+                <div class="section-header">
+                    <h3>消费记录</h3>
+                    <div class="filter-options">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">全部分类</option>
+                            <option value="餐饮">餐饮</option>
+                            <option value="购物">购物</option>
+                            <option value="娱乐">娱乐</option>
+                            <option value="交通">交通</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="timeline" id="timeline">
+                    <!-- 记录卡片将在这里动态生成 -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 快速记账弹窗 -->
+        <div class="modal" id="recordModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>快速记账</h3>
+                    <button class="close-btn" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form class="record-form" id="recordForm">
+                    <div class="form-group">
+                        <label for="amount">金额</label>
+                        <div class="amount-input">
+                            <span class="currency-symbol">¥</span>
+                            <input type="number" id="amount" placeholder="0.00" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">分类</label>
+                        <div class="category-selector">
+                            <button type="button" class="category-btn" data-category="餐饮">
+                                <i class="fas fa-utensils"></i>
+                                <span>餐饮</span>
+                            </button>
+                            <button type="button" class="category-btn" data-category="购物">
+                                <i class="fas fa-shopping-bag"></i>
+                                <span>购物</span>
+                            </button>
+                            <button type="button" class="category-btn" data-category="娱乐">
+                                <i class="fas fa-gamepad"></i>
+                                <span>娱乐</span>
+                            </button>
+                            <button type="button" class="category-btn" data-category="交通">
+                                <i class="fas fa-car"></i>
+                                <span>交通</span>
+                            </button>
+                            <button type="button" class="category-btn" data-category="其他">
+                                <i class="fas fa-ellipsis-h"></i>
+                                <span>其他</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="note">备注</label>
+                        <textarea id="note" placeholder="记录一下这次消费的心情或详情..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mood">消费心情</label>
+                        <div class="mood-selector">
+                            <button type="button" class="mood-btn" data-mood="开心">
+                                <i class="fas fa-smile"></i>
+                                <span>开心</span>
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="一般">
+                                <i class="fas fa-meh"></i>
+                                <span>一般</span>
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="后悔">
+                                <i class="fas fa-frown"></i>
+                                <span>后悔</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="photo">照片</label>
+                        <div class="photo-upload">
+                            <input type="file" id="photo" accept="image/*" style="display: none;">
+                            <button type="button" class="photo-btn" id="photoBtn">
+                                <i class="fas fa-camera"></i>
+                                <span>添加照片</span>
+                            </button>
+                            <div class="photo-preview" id="photoPreview" style="display: none;">
+                                <img id="previewImg" alt="预览">
+                                <button type="button" class="remove-photo" id="removePhoto">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-check"></i>
+                        保存记录
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 图表弹窗 -->
+        <div class="modal" id="chartModal">
+            <div class="modal-content chart-modal">
+                <div class="modal-header">
+                    <h3>支出分析</h3>
+                    <button class="close-btn" id="closeChartModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="chart-content">
+                    <div class="chart-tabs">
+                        <button class="tab-btn active" data-chart="pie">分类统计</button>
+                        <button class="tab-btn" data-chart="line">趋势分析</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pieChart" width="300" height="300"></canvas>
+                        <canvas id="lineChart" width="400" height="200" style="display: none;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 预算管理弹窗 -->
+        <div class="modal" id="budgetModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>预算管理</h3>
+                    <button class="close-btn" id="closeBudgetModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="budget-content">
+                    <div class="budget-overview">
+                        <div class="budget-item">
+                            <label>本月总预算</label>
+                            <div class="budget-input">
+                                <span class="currency-symbol">¥</span>
+                                <input type="number" id="totalBudget" placeholder="5000" min="0">
+                            </div>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="budgetProgress"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span id="budgetUsed">¥0</span>
+                                <span>/</span>
+                                <span id="budgetTotal">¥5000</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-budgets">
+                        <h4>分类预算</h4>
+                        <div class="category-budget-list" id="categoryBudgetList">
+                            <!-- 分类预算项目将在这里动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <button class="save-budget-btn" id="saveBudgetBtn">
+                        <i class="fas fa-save"></i>
+                        保存预算
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 吐槽弹窗 -->
+        <div class="modal" id="complaintModal">
+            <div class="modal-content complaint-modal">
+                <div class="complaint-header">
+                    <div class="complaint-icon">💸</div>
+                    <h3>消费吐槽</h3>
+                </div>
+                <div class="complaint-content">
+                    <div class="complaint-message" id="complaintMessage">
+                        正在生成吐槽中...
+                    </div>
+                    <div class="complaint-actions">
+                        <button class="complaint-btn again-btn" id="againBtn">
+                            <i class="fas fa-redo"></i>
+                            再来一句
+                        </button>
+                        <button class="complaint-btn close-btn" id="closeComplaintBtn">
+                            <i class="fas fa-times"></i>
+                            关闭
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast 提示 -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">记录已保存</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
